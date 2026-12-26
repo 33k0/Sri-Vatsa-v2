@@ -1,0 +1,6 @@
+.reading-cat {
+  display: block;
+  width: clamp(150px, 14vw, 220px);
+  height: auto;
+  color: var(--ink);
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Hero from './components/Hero.jsx'
 import NavPill from './components/NavPill.jsx'
 
 // Nav items that have a section on the page. The rest only highlight for now.
@@ -33,6 +34,7 @@ function App() {
     <>
       <NavPill active={active} onChange={goTo} />
       <main>
+        <Hero />
       </main>
     </>
   )

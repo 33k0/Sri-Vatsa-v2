@@ -1,0 +1,46 @@
+.liquid-scene {
+  position: relative;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: rgb(17 17 17 / 0.06);
+  container-type: inline-size;
+}
+
+.liquid-scene__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.liquid-scene__goo {
+  position: absolute;
+  inset: 0;
+  filter: url('#liquid-scene-goo');
+}
+
+.liquid-scene__drop {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-scene__drop {
+    animation-name: liquid-scene-drift;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes liquid-scene-drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
