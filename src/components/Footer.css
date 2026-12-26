@@ -1,0 +1,211 @@
+/* The page's colours, flipped: ink background, page-coloured text. */
+.footer {
+  position: relative;
+  /* Above the page grain, which is too heavy on a dark surface. */
+  z-index: var(--z-clip);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* A lighter grain of its own. */
+.footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+  background-image: var(--grain-image);
+  background-size: var(--grain-size);
+}
+
+.footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) 32px 28px;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.footer p,
+.footer ul {
+  margin: 0;
+}
+
+.footer ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.footer .footer__blurb {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: rgb(from var(--bg) r g b / 0.7);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--bg);
+  border-radius: var(--radius-button);
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.footer__label {
+  margin: 6px 0 16px;
+  color: rgb(from var(--bg) r g b / 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .footer__email:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .footer__link:hover::after,
+  .footer__top-link:hover::after {
+    transform: none;
+    transition: transform 0.75s var(--footer-spring);
+  }
+}
+
+.footer__email:focus-visible,
+.footer__link:focus-visible,
+.footer__top-link:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 3px;
+}
+
+/* Link underlines shoot out from the left and wobble to rest, like the blob
+   in the nav. They slip away quickly on the way out. */
+.footer__link,
+.footer__top-link {
+  --footer-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121,
+    1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991,
+    0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
+
+  position: relative;
+}
+
+.footer__link::after,
+.footer__top-link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.footer__link:focus-visible::after,
+.footer__top-link:focus-visible::after {
+  transform: none;
+}
+
+/* The rule the cat sleeps on. */
+.footer__ground {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(24px, 4vw, 56px);
+  padding-right: clamp(0px, 4vw, 72px);
+  border-bottom: 1.5px solid rgb(from var(--bg) r g b / 0.55);
+}
+
+.footer__cat {
+  display: block;
+  width: clamp(220px, 26vw, 360px);
+  height: auto;
+  /* settle the drawing onto the rule */
+  margin-bottom: -5px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 20px;
+  color: rgb(from var(--bg) r g b / 0.7);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .footer__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .footer__about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__email,
+  .footer__link::after,
+  .footer__top-link::after,
+  .footer__link:hover::after,
+  .footer__top-link:hover::after {
+    transition: none;
+  }
+}

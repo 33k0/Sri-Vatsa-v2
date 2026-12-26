@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Contact from './components/Contact.jsx'
 import Experience from './components/Experience.jsx'
+import Footer from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
 import NavPill from './components/NavPill.jsx'
 import Projects from './components/Projects.jsx'
@@ -44,6 +45,7 @@ function App() {
         <Projects />
         <Contact />
       </main>
+      <Footer onNavigate={goTo} />
     </>
   )
 }
