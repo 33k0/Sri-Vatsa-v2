@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Experience from './components/Experience.jsx'
 import Hero from './components/Hero.jsx'
 import NavPill from './components/NavPill.jsx'
+import Projects from './components/Projects.jsx'
 import Publications from './components/Publications.jsx'
 
 // Nav items that have a section on the page. The rest only highlight for now.
@@ -39,6 +40,7 @@ function App() {
         <Hero />
         <Experience />
         <Publications />
+        <Projects />
       </main>
     </>
   )

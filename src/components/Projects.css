@@ -1,0 +1,130 @@
+.projects {
+  max-width: 1280px;
+  margin: 0 auto;
+  /* Less room underneath: the contact section brings its own space above. */
+  padding: clamp(72px, 10vw, 136px) 32px clamp(24px, 4vw, 56px);
+}
+
+.projects__title {
+  margin: 0 0 clamp(36px, 5vw, 64px);
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.4vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.projects__list {
+  display: grid;
+  gap: clamp(64px, 8vw, 112px);
+}
+
+/* Words on the left, the working preview on the right. */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.project__text p {
+  margin: 0;
+}
+
+.project__context {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.project__name {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.project__text .project__tagline {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.project__text .project__summary {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.project__text .project__stack {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-button);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
+}
+
+@media (hover: hover) {
+  .project__link:hover {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+}
+
+.project__link:active {
+  transform: scale(0.97);
+}
+
+.project__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 959px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects {
+    padding-inline: 16px;
+  }
+
+  /* The projects themselves are built for desktop, so phones don't get the
+     links to their live sites. */
+  .project__link-item--desktop {
+    display: none;
+  }
+}
