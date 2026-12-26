@@ -1,0 +1,231 @@
+.experience {
+  --timeline-width: 940px;
+  /* How far the doodles are nudged from the lane centre toward the timeline. */
+  --doodle-inset: 24px;
+  /* Width of the empty lane either side of the timeline. */
+  --lane: calc((100% - var(--timeline-width)) / 2);
+  --doodle-size: clamp(150px, calc(var(--lane) * 0.79), 420px);
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(72px, 10vw, 136px) 32px;
+}
+
+.experience__inner {
+  max-width: var(--timeline-width);
+  margin: 0 auto;
+}
+
+.experience__title {
+  margin: 0 0 clamp(36px, 5vw, 64px);
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.4vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/*
+ * Doodles. On wide screens they float in the empty lanes either side of the
+ * timeline at deliberately uneven heights: checklist in the left lane, clock
+ * in the right. Move them with the top / left / right values below.
+ */
+.experience__doodle {
+  position: absolute;
+  width: var(--doodle-size);
+  pointer-events: none;
+}
+
+.experience__doodle .doodle {
+  width: 100%;
+}
+
+.experience__doodle--checklist {
+  top: 22%;
+  left: calc((var(--lane) - var(--doodle-size)) / 2 + var(--doodle-inset));
+}
+
+.experience__doodle--clock {
+  top: 54%;
+  right: calc((var(--lane) - var(--doodle-size)) / 2 + var(--doodle-inset));
+}
+
+/* Timeline: dates | rail with dots | role. */
+.experience__timeline {
+  --date-col: 190px;
+  --rail-col: 28px;
+  --col-gap: 32px;
+  --rail-x: calc(var(--date-col) + var(--col-gap) + var(--rail-col) / 2);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Faint full-height track, with the ink rail drawn over it on scroll. */
+.experience__timeline::before,
+.experience__rail {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  left: calc(var(--rail-x) - 1px);
+  width: 2px;
+  border-radius: 2px;
+}
+
+.experience__timeline::before {
+  background: rgb(17 17 17 / 0.14);
+}
+
+.experience__rail {
+  background: var(--ink);
+  transform-origin: top;
+}
+
+.experience__role {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-col) var(--rail-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+
+.experience__role:last-child {
+  padding-bottom: 8px;
+}
+
+.experience__meta {
+  padding-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.experience__meta p {
+  margin: 0;
+}
+
+.experience__meta .experience__dates {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Hollow dot for past roles, solid for the current one. */
+.experience__dot {
+  position: relative;
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 11px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.experience__dot[data-current='true'] {
+  background: var(--ink);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 6.5px var(--ink);
+}
+
+.experience__role-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.experience__org {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.experience__points {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.experience__points li::marker {
+  color: var(--ink);
+}
+
+/* No side lanes below this width: tuck the doodles beside the title instead. */
+/*
+ * No side lanes below this width: the doodles gather loosely in the section's
+ * top-right corner instead. The checklist sits on top, above the title line,
+ * and the clock hangs a little lower and to the right of it.
+ */
+@media (max-width: 1499px) {
+  .experience {
+    --pad-top: clamp(72px, 10vw, 136px);
+    --pad-side: 32px;
+    --doodle-size: clamp(120px, 14.5vw, 190px);
+  }
+
+  .experience__doodle--checklist {
+    top: calc(var(--pad-top) - var(--doodle-size) * 1.02);
+    right: calc(var(--pad-side) + var(--doodle-size) * 0.42);
+    left: auto;
+  }
+
+  .experience__doodle--clock {
+    top: calc(var(--pad-top) - var(--doodle-size) * 0.36);
+    right: calc(var(--pad-side) - 12px);
+    rotate: 8deg;
+  }
+}
+
+@media (max-width: 767px) {
+  .experience {
+    --pad-side: 16px;
+    padding-inline: 16px;
+  }
+
+  /* On phones both doodles sit lower, beside the title rather than above
+     it, and the clock drops further so the two stand apart. */
+  .experience__doodle--checklist {
+    top: calc(var(--pad-top) - var(--doodle-size) * 0.3);
+    right: calc(var(--pad-side) + var(--doodle-size) * .6);
+  }
+
+  .experience__doodle--clock {
+    top: calc(var(--pad-top) + var(--doodle-size) * .4);
+  }
+
+  .experience__timeline {
+    --rail-col: 20px;
+    --col-gap: 16px;
+    --rail-x: calc(var(--rail-col) / 2);
+  }
+
+  .experience__role {
+    grid-template-columns: var(--rail-col) minmax(0, 1fr);
+  }
+
+  .experience__meta {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 0 6px;
+    text-align: left;
+  }
+
+  .experience__dot {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 3px;
+  }
+
+  .experience__body {
+    grid-column: 2;
+  }
+}

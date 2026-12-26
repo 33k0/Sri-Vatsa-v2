@@ -1,0 +1,6 @@
+.doodle {
+  display: block;
+  width: clamp(64px, 9vw, 128px);
+  height: auto;
+  color: var(--ink);
+}

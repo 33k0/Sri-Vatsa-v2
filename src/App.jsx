@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Experience from './components/Experience.jsx'
 import Hero from './components/Hero.jsx'
 import NavPill from './components/NavPill.jsx'
 
@@ -35,6 +36,7 @@ function App() {
       <NavPill active={active} onChange={goTo} />
       <main>
         <Hero />
+        <Experience />
       </main>
     </>
   )
