@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Contact from './components/Contact.jsx'
 import Experience from './components/Experience.jsx'
 import Hero from './components/Hero.jsx'
 import NavPill from './components/NavPill.jsx'
@@ -41,6 +42,7 @@ function App() {
         <Experience />
         <Publications />
         <Projects />
+        <Contact />
       </main>
     </>
   )

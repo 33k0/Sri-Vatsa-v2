@@ -1,0 +1,247 @@
+/* Full width, so the two drawings can hang off the edges of the screen. */
+.contact {
+  --plane-size: clamp(250px, 29vw, 460px);
+  --envelope-size: clamp(200px, 25vw, 390px);
+
+  position: relative;
+  overflow-x: clip;
+}
+
+.contact__inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 136px) 32px clamp(96px, 12vw, 168px);
+}
+
+/* A big paper plane coming in from the left edge. The card sits over the
+   loop of its trail. */
+.contact__plane {
+  position: absolute;
+  top: clamp(16px, 4vw, 64px);
+  left: calc(var(--plane-size) * -0.08);
+  width: var(--plane-size);
+}
+
+.contact__header {
+  text-align: center;
+}
+
+.contact__title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.4vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.contact__stars {
+  position: absolute;
+  top: -0.32em;
+  right: -0.62em;
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.34em;
+}
+
+.contact__stars svg:last-child {
+  margin-top: 0.7em;
+  font-size: 0.6em;
+}
+
+.contact__lede {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Narrower than the page, leaving room at the sides for the drawings. */
+.contact__body {
+  position: relative;
+  max-width: 900px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+}
+
+/* An envelope tucked behind the card's top-right corner. */
+.contact__envelope {
+  position: absolute;
+  top: calc(var(--envelope-size) * -0.4);
+  /* Kept clear of the screen edge, allowing for the corners the tilt swings out. */
+  right: calc((100% - 100vw) / 2 + var(--envelope-size) * 0.02);
+  width: var(--envelope-size);
+  rotate: 18deg;
+}
+
+.contact__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 52px);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.contact__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.contact__note {
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.contact__form {
+  display: grid;
+  gap: 12px;
+}
+
+.contact__field {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-button);
+  background: rgb(17 17 17 / 0.065);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.contact__field::placeholder {
+  color: rgb(17 17 17 / 0.5);
+}
+
+.contact__field:focus-visible {
+  border-color: var(--ink);
+  background: transparent;
+  outline: none;
+}
+
+.contact__field--message {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.contact__trap {
+  display: none;
+}
+
+.contact__submit {
+  padding: 15px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-button);
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+@media (hover: hover) {
+  .contact__submit:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+}
+
+.contact__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contact__submit:active {
+  transform: scale(0.985);
+}
+
+.contact__submit:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.contact__status {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .contact {
+    --plane-size: 250px;
+    --envelope-size: 170px;
+  }
+
+  /* The plane flies in over the top-left corner, with the loop of its trail
+     ending just beside the title's first letter. */
+  .contact__inner {
+    padding-top: 168px;
+  }
+
+  .contact__plane {
+    top: 4px;
+    left: -6px;
+  }
+
+  /* Card a little lower, envelope a little higher on it. */
+  .contact__body {
+    margin-top: 58px;
+  }
+
+  .contact__envelope {
+    top: calc(var(--envelope-size) * -0.56);
+    right: -3rem;
+  }
+
+  .contact__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones only: plane and card both sit a little lower. */
+@media (max-width: 767px) {
+  .contact__inner {
+    padding-top: 192px;
+  }
+
+  .contact__plane {
+    top:2rem;
+    left: -2.3rem;
+  }
+
+  .contact__body {
+    margin-top: 76px;
+  }
+
+  .contact__lede {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__field,
+  .contact__submit {
+    transition: none;
+  }
+}
