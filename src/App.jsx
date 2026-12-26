@@ -1,5 +1,41 @@
+import { useEffect, useState } from 'react'
+import NavPill from './components/NavPill.jsx'
+
+// Nav items that have a section on the page. The rest only highlight for now.
+const SECTION_IDS = ['home', 'experience', 'publications', 'projects', 'contact']
+
 function App() {
-  return <main />
+  const [active, setActive] = useState('home')
+
+  // Keep the nav in step with whichever section is crossing mid-screen.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        }
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    )
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    }
+    return () => observer.disconnect()
+  }, [])
+
+  const goTo = (id) => {
+    setActive(id)
+    document.getElementById(id)?.scrollIntoView()
+  }
+
+  return (
+    <>
+      <NavPill active={active} onChange={goTo} />
+      <main>
+      </main>
+    </>
+  )
 }
 
 export default App
