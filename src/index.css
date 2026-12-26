@@ -49,3 +49,20 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/*
+ * Film grain. A fixed, click-through layer over the whole page so it never
+ * repaints on scroll. Soft-light keeps the page colour the same on average and
+ * only adds light and dark speckle. Tune with --grain-strength (0 = off).
+ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-strength);
+  mix-blend-mode: soft-light;
+  background-image: var(--grain-image);
+  background-size: var(--grain-size);
+}
