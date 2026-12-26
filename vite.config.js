@@ -3,8 +3,8 @@ import { defineConfig } from 'vite'
 
 // The address the site is published at, with no trailing slash, for example
 // 'https://example.com'. Search engines need it for the canonical link, the
-// sitemap and link previews. Leave it empty until the site has an address.
-const SITE_URL = ''
+// sitemap and link previews.
+const SITE_URL = 'https://sri-vatsa-v2.vercel.app'
 
 const PERSON = {
   '@context': 'https://schema.org',
