@@ -1,0 +1,299 @@
+.publications {
+  --list-width: 1040px;
+  /* Width of the empty lane either side of the list. */
+  --lane: calc((100% - var(--list-width)) / 2);
+  --doodle-size: clamp(150px, calc(var(--lane) * 0.72), 340px);
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(72px, 10vw, 136px) 32px;
+}
+
+.publications__inner {
+  max-width: var(--list-width);
+  margin: 0 auto;
+}
+
+.publications__title {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 clamp(36px, 5vw, 64px);
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.4vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Two sparkles off the top-right of the title, like the ones on the hero card. */
+.publications__stars {
+  position: absolute;
+  top: -0.14em;
+  left: calc(100% + 0.12em);
+  width: 0.72em;
+  height: 0.66em;
+}
+
+.publications__star {
+  position: absolute;
+  color: var(--ink);
+}
+
+.publications__star--big {
+  bottom: 0;
+  left: 0;
+  width: 0.46em;
+  height: 0.46em;
+}
+
+.publications__star--small {
+  top: 0;
+  right: 0;
+  width: 0.24em;
+  height: 0.24em;
+}
+
+/* Stack of papers with a pencil, in the right-hand lane. */
+.publications__doodle {
+  position: absolute;
+  top: 24%;
+  right: calc((var(--lane) - var(--doodle-size)) / 2 + 16px);
+  width: var(--doodle-size);
+  pointer-events: none;
+}
+
+.publications__doodle .doodle {
+  width: 100%;
+}
+
+.publications__doodle-star {
+  position: absolute;
+  top: 2%;
+  left: 4%;
+  width: 13%;
+  height: auto;
+  color: var(--ink);
+}
+
+/*
+ * Hover preview. Fixed to the viewport and moved with transforms from JS, so
+ * it trails the cursor. It never takes pointer events, so it can't get in the
+ * way of clicking a link underneath it.
+ */
+.paper-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-preview);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px rgb(17 17 17 / 0.1),
+    0 2px 6px rgb(60 40 30 / 0.08),
+    0 18px 44px rgb(60 40 30 / 0.2);
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+/* The page itself, on white, cropped to the title and start of the abstract. */
+.paper-preview__page {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.paper-preview__page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Caption strip in the page colour along the bottom. */
+.paper-preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 14px 10px;
+  border-top: 1px solid rgb(17 17 17 / 0.1);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.paper-preview__bar span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paper-preview__hint {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* A plain reference list: title, authors, venue, a short abstract, links. */
+.publications__list {
+  display: grid;
+  gap: 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* With a mouse, the whole entry opens the PDF (see openPdf in the component). */
+@media (hover: hover) and (pointer: fine) {
+  .paper {
+    cursor: pointer;
+  }
+}
+
+.paper p {
+  margin: 0;
+}
+
+.paper a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .paper a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.paper a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.paper__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.paper__title a {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .paper__title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+}
+
+.paper__authors {
+  font-size: 17px;
+}
+
+.paper__authors strong {
+  font-weight: 600;
+}
+
+.paper .paper__venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Citation count on a small tinted panel. */
+.paper__citations {
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgb(17 17 17 / 0.08);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.paper .paper__summary {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.paper__summary strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.paper .paper__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/*
+ * No side lane below this width: the drawing stands beside the title, its
+ * foot on the title's baseline, and grows to fill the room to the title's
+ * right. --title-width estimates how far the title (and its stars) reach.
+ */
+@media (max-width: 1499px) {
+  .publications {
+    --pad-top: clamp(72px, 10vw, 136px);
+    --pad-side: 32px;
+    --title-size: clamp(44px, 6.4vw, 88px);
+    --title-width: calc(var(--title-size) * 6.5);
+    --doodle-size: clamp(
+      84px,
+      calc(100vw - var(--pad-side) - var(--title-width) - 8px),
+      200px
+    );
+  }
+
+  .publications__doodle {
+    top: calc(var(--pad-top) + var(--title-size) * 0.9 - var(--doodle-size) * 0.95);
+    right: var(--pad-side);
+  }
+}
+
+@media (max-width: 767px) {
+  /* The title's own stars give up their spot to the drawing on phones. */
+  .publications {
+    --pad-side: 16px;
+    --title-width: calc(var(--title-size) * 5.8);
+    --doodle-size: clamp(
+      96px,
+      calc(100vw - var(--pad-side) - var(--title-width) + 8px),
+      200px
+    );
+    padding-inline: 16px;
+  }
+
+  .publications__stars {
+    display: none;
+  }
+
+  .publications__doodle {
+    right: 12px;
+  }
+}
